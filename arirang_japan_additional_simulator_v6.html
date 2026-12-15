@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10152b">
+<title>ARIRANG 日本追加公演シミュレーション</title>
+<style>
+:root{--bg:#0b1020;--panel:#151d35;--panel2:#1c2745;--line:#354365;--text:#f7f7fb;--muted:#aab4ce;--gold:#f3cf75;--pink:#ed8db5;--blue:#83b8ff;--red:#f06d79;--green:#7bd8b0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -10%,#28345d 0,#11182d 42%,var(--bg) 78%);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;min-height:100vh}
+button,input{font:inherit}button{cursor:pointer;color:inherit}.wrap{max-width:720px;margin:auto;padding:22px 16px 64px}.brand{text-align:center;margin:12px 0 24px}.eyebrow{font-size:11px;letter-spacing:.28em;color:var(--gold);font-weight:800}.brand h1{font-size:clamp(25px,6vw,38px);letter-spacing:.06em;margin:8px 0 5px}.brand p{color:var(--muted);font-size:12px;margin:0}.step{display:flex;justify-content:center;gap:7px;margin:20px 0 25px}.dot{height:5px;width:42px;border-radius:9px;background:#3b4664}.dot.on{background:var(--gold)}.panel{background:linear-gradient(145deg,rgba(27,38,67,.96),rgba(17,25,46,.97));border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:0 16px 45px #0003;margin-bottom:16px}.panel h2{font-size:19px;margin:0 0 8px}.sub{font-size:13px;color:var(--muted);line-height:1.7;margin:0 0 16px}.dategroup{margin-top:18px}.dategroup h3{font-size:13px;color:var(--gold);margin:0 0 9px;letter-spacing:.08em}.date{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#111a30;border:1px solid #354365;border-radius:14px;padding:13px;margin:8px 0;transition:.15s}.date.selected{border-color:var(--gold);background:#302c35;box-shadow:inset 0 0 0 1px #f3cf7540}.check{height:23px;width:23px;flex:0 0 23px;border:1.5px solid #657393;border-radius:7px;display:grid;place-items:center;color:#151a2a;font-weight:900}.selected .check{background:var(--gold);border-color:var(--gold)}.dateinfo{flex:1;display:flex;align-items:center;justify-content:space-between;gap:8px}.dateinfo strong{font-size:16px}.dateinfo small{display:block;color:var(--muted);font-size:11px;margin-top:3px}.venue{font-size:11px;color:#c3cbe0;text-align:right}.count{font-size:12px;color:var(--muted);text-align:right;margin-top:10px}.btnrow{display:flex;gap:10px;margin-top:18px}.btn{border:0;border-radius:13px;padding:14px 17px;font-weight:800;min-height:48px}.primary{background:linear-gradient(110deg,#f6d98e,#d9a94e);color:#211b13;flex:1}.secondary{background:#263452;border:1px solid #455778;color:#e9edfa}.ghost{background:transparent;border:1px solid #485675;color:#d9e0f1}.btn:disabled{opacity:.35;cursor:not-allowed}
+.pref-date{padding:17px;margin:14px 0;background:#111a30;border:1px solid #344362;border-radius:17px}.prefhead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}.prefhead strong{font-size:16px}.prefhead small{font-size:11px;color:var(--muted)}.tiergroup{margin-top:14px}.tiergroup h4{margin:0 0 8px;font-size:12px;color:var(--muted);font-weight:700}.tierbuttons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.tier{background:#202c49;border:1px solid #485879;border-radius:12px;min-height:59px;padding:8px 4px;font-weight:800;position:relative}.tier .rank{display:block;color:var(--gold);font-size:10px;min-height:14px;margin-top:3px}.tier.chosen{border-color:var(--gold);background:#3b3540;box-shadow:inset 0 0 0 1px #f3cf7540}.tier.upper.chosen{border-color:var(--pink)}.tier .rank.upperrank{color:#f4a6c5}.template{background:#202b47;border:1px solid #64749a;border-radius:15px;padding:15px;margin-bottom:17px}.template strong{display:block;margin-bottom:5px}.template p{margin:0 0 12px;color:var(--muted);font-size:12px;line-height:1.6}.template .btn{width:100%;padding:12px}.mini{font-size:11px;color:var(--muted);line-height:1.65}.reviewline{border-top:1px solid #344362;padding:10px 0;display:flex;justify-content:space-between;font-size:12px;gap:12px}.reviewline span:last-child{color:#e7d4a6;text-align:right}
+.intro{text-align:center;padding:12px 4px 20px}.intro .ticketicon{font-size:58px;filter:drop-shadow(0 8px 14px #0006)}.intro h2{font-size:22px;margin:8px 0}.intro p{color:var(--muted);font-size:13px;line-height:1.8}.ticketstage{min-height:320px;display:flex;align-items:center;justify-content:center;padding:10px 0}.ticket{width:min(100%,390px);min-height:210px;background:linear-gradient(135deg,#fff8e9,#e8dfce);color:#20243a;border-radius:17px;position:relative;overflow:hidden;box-shadow:0 18px 40px #0007;display:flex;flex-direction:column;justify-content:space-between;padding:20px 22px;transform:rotate(-1deg);border:1px solid #fff}.ticket:before,.ticket:after{content:"";position:absolute;top:50%;width:28px;height:28px;border-radius:50%;background:#11182d;transform:translateY(-50%)}.ticket:before{left:-15px}.ticket:after{right:-15px}.tickettop{display:flex;justify-content:space-between;align-items:center;border-bottom:1px dashed #9b927e;padding-bottom:10px}.tickettop b{font-size:12px;letter-spacing:.14em}.tickettop span{font-size:10px;color:#666}.ticketdate{font-size:26px;font-weight:900;letter-spacing:.03em;margin:14px 0 3px}.ticketvenue{font-size:12px;color:#555}.ticketseat{font-size:16px;font-weight:800;margin-top:12px}.ticketbottom{display:flex;justify-content:space-between;align-items:end;border-top:1px dashed #9b927e;padding-top:10px;font-size:10px;color:#555}.stamp{position:absolute;right:18px;top:70px;border:4px solid var(--green);color:#13865e;font-size:26px;font-weight:1000;letter-spacing:.08em;padding:7px 10px;transform:rotate(13deg);border-radius:7px;opacity:0;transition:.25s}.ticket.win .stamp{opacity:1}.ticket.lose .stamp{opacity:1;border-color:#d64a55;color:#c72f3e;transform:rotate(13deg)}.ticket.win{animation:pop .4s ease}.ticket.lose{filter:saturate(.75)}@keyframes pop{0%{transform:scale(.9) rotate(-4deg)}65%{transform:scale(1.03) rotate(1deg)}100%{transform:scale(1) rotate(-1deg)}}.taplabel{text-align:center;color:var(--muted);font-size:12px;margin:0 0 12px}.resulttop{text-align:center;color:var(--gold);font-size:12px;letter-spacing:.13em}.progress{height:5px;background:#2d3958;border-radius:10px;overflow:hidden;margin:10px 0 0}.progress>i{display:block;height:100%;background:var(--gold);width:0;transition:.2s}.summaryhero{text-align:center;padding:18px 0}.summaryhero h2{font-size:25px;margin:4px 0}.totallabel{font-size:11px;color:var(--muted)}.total{font-size:34px;color:var(--gold);font-weight:900;margin:4px 0}.summarygrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.stackcard{background:#111a30;border:1px solid #354362;border-radius:16px;padding:14px;text-align:center}.stacktitle{font-size:13px;font-weight:800}.stack{height:94px;display:flex;align-items:center;justify-content:center;position:relative;margin:8px 0}.mini-ticket{position:absolute;width:94px;height:62px;border-radius:8px;border:2px solid #f2e7cc;background:#e8dfce;box-shadow:0 4px 8px #0005}.mini-ticket:after{content:"";position:absolute;inset:9px;border:1px dashed #a69a80}.mini-ticket.red{background:#f1d8da;border-color:#eaa0a7}.stacknum{position:relative;font-size:24px;font-weight:900;color:#20243a;text-shadow:0 1px #fff}.stacklabel{font-size:11px;color:var(--muted)}.winners{margin-top:18px}.winner{padding:13px 0;border-bottom:1px solid #344362;display:flex;justify-content:space-between;gap:12px;font-size:13px}.winner strong{display:block}.winner small{color:var(--muted);font-size:11px}.winner b{color:var(--green);white-space:nowrap}.empty{color:var(--muted);font-size:12px;text-align:center;padding:14px}.costfields{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}.costfields label{font-size:11px;color:var(--muted)}.costfields input{display:block;width:100%;margin-top:5px;padding:10px;border-radius:9px;border:1px solid #485879;background:#0e162a;color:white}.notice{font-size:11px;line-height:1.8;color:#b7c0d5;background:#111a30;border:1px solid #354362;border-radius:14px;padding:14px;margin-top:16px}.notice strong{color:#f0dca9}.footer{text-align:center;color:#77839f;font-size:10px;margin:24px 0 0}.hidden{display:none!important}
+@media(max-width:430px){.wrap{padding:15px 12px 45px}.panel{padding:16px}.tierbuttons{gap:6px}.tier{font-size:13px}.date{padding:11px}.venue{max-width:112px}.ticketstage{min-height:290px}.summarygrid{gap:8px}.stackcard{padding:11px 7px}}
+
+.result-list{display:flex;flex-direction:column;gap:12px;margin:8px 0 18px}
+.result-card{position:relative;display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;background:linear-gradient(135deg,#fff8e9,#e8dfce);color:#20243a;border-radius:14px;padding:15px 16px;border:1px solid #fff;box-shadow:0 7px 18px #0003;overflow:hidden}
+.result-card:before,.result-card:after{content:"";position:absolute;top:50%;width:19px;height:19px;border-radius:50%;background:#151d35;transform:translateY(-50%)}
+.result-card:before{left:-11px}.result-card:after{right:-11px}
+.result-card .r-main{min-width:0;padding-left:5px}
+.result-card .r-number{font-size:10px;letter-spacing:.13em;color:#766d5e;font-weight:900}
+.result-card .r-date{font-size:19px;font-weight:950;margin:4px 0 2px}
+.result-card .r-venue{font-size:11px;color:#625d52;line-height:1.5}
+.result-card .r-seat{font-size:14px;font-weight:850;margin-top:7px}
+.result-card .r-stamp{border:3px solid #13865e;color:#13865e;border-radius:6px;padding:7px 8px;font-weight:1000;font-size:19px;transform:rotate(8deg);white-space:nowrap}
+.result-card.lose .r-stamp{border-color:#c72f3e;color:#c72f3e}
+.result-card.lose{background:linear-gradient(135deg,#f7e8e8,#e9d5d7)}
+.result-card.win{background:linear-gradient(135deg,#fff8e9,#e8dfce)}
+.result-note{font-size:11px;color:var(--muted);line-height:1.7;text-align:center;margin:10px 0 4px}
+
+.main-title{font-size:16px!important;letter-spacing:.04em;color:#e7d8b2!important;margin-top:8px!important}
+.mode-chooser{display:grid;gap:12px;margin-top:18px}
+.mode-card{width:100%;text-align:left;padding:18px;border-radius:16px;background:#111a30;border:1px solid #465778;display:flex;flex-direction:column;gap:8px}
+.mode-card:active{border-color:var(--gold);background:#242c42}
+.mode-card strong{font-size:15px}.mode-card span{font-size:12px;color:var(--muted);line-height:1.6}.mode-card b{font-size:12px;color:var(--gold);margin-top:4px}
+.mode-heading{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:8px 0 14px}
+.textbtn{background:none;border:0;color:var(--gold);font-size:11px;text-decoration:underline;padding:6px}
+.summaryhero{background:linear-gradient(145deg,#283453,#17223b);border:1px solid #465779;border-radius:18px;padding:20px 12px;margin:14px 0}
+.summaryhero .total{font-size:clamp(30px,8vw,42px);letter-spacing:-.03em}
+.summarygrid{gap:12px}
+.stackcard{padding:16px 10px;background:linear-gradient(160deg,#202d4b,#111a30)}
+.stack{height:110px}
+.stacklabel{font-size:13px;color:#e5e9f4;font-weight:800}
+.winners{background:#111a30;border:1px solid #354362;border-radius:16px;padding:15px;margin-top:18px}
+.winners h3{margin-top:0!important}
+.winner{align-items:center}
+.winner b{font-size:12px}
+#toggleExtras{font-size:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="brand"><h1>ARIRANG</h1><p class="main-title">日本追加公演シミュレーション</p></header>
+<div class="step" id="steps"><i class="dot on"></i><i class="dot"></i><i class="dot"></i></div>
+
+<section id="page1">
+ <div class="panel">
+  <h2>公演日を選択</h2><p class="sub">抽選をシミュレーションしたい公演日を選んでください。複数選択できます。</p>
+  <div class="dategroup"><h3>札幌公演 · DAIWA HOUSE PREMIST DOME</h3><div id="sapporo"></div></div>
+  <div class="dategroup"><h3>東京公演 · MUFG STADIUM（国立競技場）</h3><div id="tokyo"></div></div>
+  <div class="count" id="selectedCount">0公演選択中</div>
+  <div class="btnrow"><button class="btn primary" id="toPrefs" disabled>希望席種を設定する →</button></div>
+ </div>
+</section>
+
+<section id="page2" class="hidden">
+ <div class="panel">
+  <h2>応募方法を選択</h2>
+  <p class="sub">希望席種の設定方法を選んでください。</p>
+  <div id="modeChooser" class="mode-chooser">
+   <button class="mode-card" id="individualMode">
+    <strong>1公演ずつ個別に希望して応募</strong>
+    <span>公演日ごとに、希望する席種と順位を設定します。</span>
+    <b>公演ごとに設定する →</b>
+   </button>
+   <button class="mode-card" id="bulkMode">
+    <strong>まとめて同じ希望で全公演を応募</strong>
+    <span>共通の希望順位を一度設定するだけで、選択した全公演に反映します。</span>
+    <b>共通の希望を設定する →</b>
+   </button>
+  </div>
+  <div id="individualView" class="hidden">
+   <div class="mode-heading"><strong>公演ごとの希望設定</strong><button class="textbtn" id="changeMode1">応募方法を変更</button></div>
+   <div id="prefList"></div>
+  </div>
+  <div id="bulkView" class="hidden">
+   <div class="mode-heading"><strong>全公演共通の希望設定</strong><button class="textbtn" id="changeMode2">応募方法を変更</button></div>
+   <p class="mini">ここで設定した希望順位を、選択したすべての公演に適用します。札幌公演にはA席は適用されません。</p>
+   <div id="templateGroups"></div>
+  </div>
+  <p class="mini" style="margin-top:16px">抽選順：VVIP・VIPを先に抽選し、どちらかが当選した公演はSS・S・Aの抽選を行いません。上位席がすべて落選した場合のみ、SS・S・Aを希望順に抽選します。</p>
+  <div class="btnrow"><button class="btn secondary" id="backDates">← 公演選択に戻る</button><button class="btn primary" id="startDraw" disabled>抽選を開始する →</button></div>
+ </div>
+</section>
+<section id="page3" class="hidden">
+ <div class="panel">
+  <div class="resulttop">LOTTERY RESULTS</div>
+  <div class="intro" id="drawIntro"><div class="ticketicon">🎟️</div><h2>抽選結果が出ました！</h2><p>選択した公演の結果を一覧で確認できます。<br>下にスクロールして、1公演ずつチェックしてください。</p></div>
+  <div id="resultList" class="result-list"></div>
+  <div class="btnrow"><button class="btn primary" id="showSummary">合計金額・最終結果を見る →</button></div>
+ </div>
+</section>
+<section id="page4" class="hidden">
+ <div class="panel">
+  <div class="resulttop">YOUR LOTTERY RESULTS</div>
+  <div class="summaryhero"><div class="totallabel">当選チケット合計金額</div><div class="total" id="ticketTotal">¥0</div><div class="mini" id="winCountText"></div></div>
+  <div class="summarygrid">
+   <div class="stackcard"><div class="stacktitle">🎉 当選チケット</div><div class="stack" id="winStack"></div><div class="stacklabel" id="winStackLabel">0枚</div></div>
+   <div class="stackcard"><div class="stacktitle">落選チケット</div><div class="stack" id="loseStack"></div><div class="stacklabel" id="loseStackLabel">0枚</div></div>
+  </div>
+  <div class="winners"><h3 style="font-size:15px;margin:20px 0 5px">当選した公演</h3><div id="winnerList"></div></div>
+  <div class="panel" style="padding:15px;margin-top:18px;margin-bottom:0;background:#111a30">
+   <button class="btn ghost" id="toggleExtras" style="width:100%">＋ その他の費用を追加する</button>
+   <div id="extrasArea" class="hidden">
+   <p class="mini">交通費・宿泊費・食事・グッズなど、必要な費用だけ入力できます。</p>
+   <div class="costfields">
+    <label>交通費（円）<input type="number" min="0" step="100" id="transport" value="0"></label>
+    <label>宿泊費（円）<input type="number" min="0" step="100" id="hotel" value="0"></label>
+    <label>食事代（円）<input type="number" min="0" step="100" id="food" value="0"></label>
+    <label>グッズ・その他（円）<input type="number" min="0" step="100" id="other" value="0"></label>
+   </div>
+   <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px;border-top:1px solid #354362;padding-top:12px"><span class="mini">チケット代＋その他費用</span><strong id="grandTotal" style="font-size:21px;color:var(--gold)">¥0</strong></div>
+   </div>
+  </div>
+  <div class="btnrow"><button class="btn secondary" id="restart">最初からやり直す</button><button class="btn primary" id="sameAgain">同じ条件でもう一度</button></div>
+  <div class="btnrow"><button class="btn ghost" id="share">結果を共有する</button></div>
+  <div class="notice"><strong>【ご利用上の注意・免責事項】</strong><br>本サイトは個人が作成した非公式のシミュレーションサイトであり、BIGHIT MUSIC、HYBE、アーティストおよび各公演の主催者・運営会社とは一切関係ありません。<br>本シミュレーションで使用する当選確率・チケット価格は、実際の抽選確率・応募状況・当選倍率・公式販売価格等を示すものではなく、シミュレーション上の仮定値です。公演日程・会場・席種等も公式発表を必ずご確認ください。実際の抽選結果を予測・保証するものではありません。<br>本サイト上で「当選」と表示されても、実際の公演チケットの当選を意味するものではありません。チケットの購入・応募・当落確認は必ず公式案内をご確認ください。<br>本サイトの利用または利用できなかったことにより生じたいかなる損害・トラブルについても、制作者は責任を負いかねます。掲載内容・仕様は予告なく変更または停止する場合があります。</div>
+ </div>
+</section>
+<footer class="footer">Unofficial fan-made simulation · Not affiliated with BTS / HYBE</footer>
+</div>
+<script>
+// シミュレーション用の仮定値。画面には表示しません。必要な場合はこの数値を編集してください。
+const ODDS = {VVIP:0.01, VIP:0.05, SS:0.10, S:0.25, A:0.05};
+const PRICE = {VVIP:65000, VIP:45000, SS:35000, S:25000, A:20000};
+const SHOWS = [
+ {id:"sp27",city:"札幌",date:"2027.03.27",day:"SAT",venue:"大和ハウス プレミストドーム",area:"sapporo"},
+ {id:"sp28",city:"札幌",date:"2027.03.28",day:"SUN",venue:"大和ハウス プレミストドーム",area:"sapporo"},
+ {id:"tk08",city:"東京",date:"2027.04.08",day:"THU",venue:"MUFGスタジアム（国立競技場）",area:"tokyo"},
+ {id:"tk10",city:"東京",date:"2027.04.10",day:"SAT",venue:"MUFGスタジアム（国立競技場）",area:"tokyo"},
+ {id:"tk11",city:"東京",date:"2027.04.11",day:"SUN",venue:"MUFGスタジアム（国立競技場）",area:"tokyo"},
+ {id:"tk24",city:"東京",date:"2027.04.24",day:"SAT",venue:"MUFGスタジアム（国立競技場）",area:"tokyo"},
+ {id:"tk25",city:"東京",date:"2027.04.25",day:"SUN",venue:"MUFGスタジアム（国立競技場）",area:"tokyo"},
+ {id:"tk27",city:"東京",date:"2027.04.27",day:"TUE",venue:"MUFGスタジアム（国立競技場）",area:"tokyo"},
+ {id:"tk28",city:"東京",date:"2027.04.28",day:"WED",venue:"MUFGスタジアム（国立競技場）",area:"tokyo"}
+];
+const UPPER=["VVIP","VIP"], LOWER=["SS","S","A"];
+let selected=[],prefs={},template={upper:[],lower:[]},results=[],revealIndex=0,hasDrawn=false,lastExtras={transport:0,hotel:0,food:0,other:0},applyMode="";
+const $=id=>document.getElementById(id);
+function showPage(n){[1,2,3,4].forEach(i=>$("page"+i).classList.toggle("hidden",i!==n));$("steps").classList.toggle("hidden",n===4);document.querySelectorAll(".dot").forEach((d,i)=>d.classList.toggle("on",i<n));window.scrollTo({top:0,behavior:"smooth"});}
+function showRow(s){return `<button class="date ${selected.includes(s.id)?"selected":""}" data-id="${s.id}"><span class="check">${selected.includes(s.id)?"✓":""}</span><span class="dateinfo"><span><strong>${s.date.slice(5).replace(".","/")}（${s.day}）</strong><small>${s.city}公演</small></span><span class="venue">${s.venue}</span></span></button>`;}
+function renderDates(){ $("sapporo").innerHTML=SHOWS.filter(s=>s.area==="sapporo").map(showRow).join("");$("tokyo").innerHTML=SHOWS.filter(s=>s.area==="tokyo").map(showRow).join("");document.querySelectorAll(".date").forEach(b=>b.onclick=()=>{const id=b.dataset.id;selected=selected.includes(id)?selected.filter(x=>x!==id):[...selected,id];renderDates();});$("selectedCount").textContent=selected.length+"公演選択中";$("toPrefs").disabled=!selected.length;}
+function emptyPref(){return {upper:[],lower:[]};}
+function renderTierButtons(showId,group,container,templ=false){const list=templ?template[group]:(prefs[showId]||emptyPref())[group];const allowed=group==="upper"?UPPER:LOWER.filter(x=>x!=="A"||(templ&&selected.some(id=>SHOWS.find(s=>s.id===id)?.area==="tokyo"))||(!templ&&SHOWS.find(s=>s.id===showId)?.area==="tokyo"));container.innerHTML=allowed.map(t=>{const rank=list.indexOf(t);return `<button class="tier ${rank>=0?"chosen":""} ${group==="upper"?"upper":""}" data-tier="${t}">${t}<span class="rank ${group==="upper"?"upperrank":""}">${rank>=0?"第"+(rank+1)+"希望":"タップして追加"}</span></button>`}).join("");container.querySelectorAll("button").forEach(b=>b.onclick=()=>{const t=b.dataset.tier;let next=[...list];if(next.includes(t))next=next.filter(x=>x!==t);else if(next.length<(group==="upper"?2:3))next.push(t);if(templ)template[group]=next;else{prefs[showId]=prefs[showId]||emptyPref();prefs[showId][group]=next;}renderPrefs();});}
+function groupMarkup(showId,group,templ=false){const id="g"+(templ?"template":showId)+group;return `<div class="tiergroup"><h4>${group==="upper"?"上位席種（第1・第2希望）":"一般席種（第1〜第3希望）"}</h4><div class="tierbuttons" id="${id}"></div></div>`;}
+function renderPrefs(){
+ $("templateGroups").innerHTML=groupMarkup("","upper",true)+groupMarkup("","lower",true)+(selected.some(id=>SHOWS.find(s=>s.id===id)?.area==="tokyo")?'<p class="sub">※ A席は東京公演のみ対象です。札幌公演には自動的に適用されません。</p>':'');
+ renderTierButtons("", "upper", $("gtemplateupper"),true);
+ renderTierButtons("", "lower", $("gtemplatelower"),true);
+ $("prefList").innerHTML=selected.map(id=>{const s=SHOWS.find(x=>x.id===id);return `<div class="pref-date"><div class="prefhead"><strong>${s.date.slice(5).replace(".","/")}（${s.day}） · ${s.city}</strong><small>${s.venue}</small></div>${groupMarkup(id,"upper")}${groupMarkup(id,"lower")}</div>`}).join("");
+ selected.forEach(id=>{renderTierButtons(id,"upper",$("g"+id+"upper"));renderTierButtons(id,"lower",$("g"+id+"lower"));});
+ $("startDraw").disabled=!applyMode;
+}
+function setMode(mode){
+ applyMode=mode;
+ $("modeChooser").classList.add("hidden");
+ $("individualView").classList.toggle("hidden",mode!=="individual");
+ $("bulkView").classList.toggle("hidden",mode!=="bulk");
+ if(mode==="bulk"){
+  $("templateGroups").innerHTML=groupMarkup("","upper",true)+groupMarkup("","lower",true)+(selected.some(id=>SHOWS.find(s=>s.id===id)?.area==="tokyo")?'<p class="sub">※ A席は東京公演のみ対象です。札幌公演には自動的に適用されません。</p>':'');
+  renderTierButtons("", "upper", $("gtemplateupper"),true);
+  renderTierButtons("", "lower", $("gtemplatelower"),true);
+ }
+ $("startDraw").disabled=false;
+}
+function resetMode(){applyMode="";$("modeChooser").classList.remove("hidden");$("individualView").classList.add("hidden");$("bulkView").classList.add("hidden");$("startDraw").disabled=true;}
+function drawOne(id){const p=prefs[id]||emptyPref();let won=null,group=null;for(const t of p.upper){if(Math.random()<ODDS[t]){won=t;group="upper";break;}}if(!won){for(const t of p.lower){if(Math.random()<ODDS[t]){won=t;group="lower";break;}}}return {show:SHOWS.find(s=>s.id===id),win:!!won,tier:won,price:won?PRICE[won]:0,group};}
+function startDraw(){
+ if(!selected.length||!applyMode)return;
+ if(applyMode==="bulk"){
+  selected.forEach(id=>{const tokyo=SHOWS.find(s=>s.id===id).area==="tokyo";prefs[id]={upper:[...template.upper],lower:template.lower.filter(t=>t!=="A"||tokyo)};});
+ }
+ results=selected.map(drawOne);
+ $("resultList").innerHTML=results.map((r,i)=>`
+  <article class="result-card ${r.win?"win":"lose"}">
+   <div class="r-main">
+    <div class="r-number">TICKET ${String(i+1).padStart(2,"0")} / ${String(results.length).padStart(2,"0")}</div>
+    <div class="r-date">${r.show.date.slice(5).replace(".","/")}（${r.show.day}） · ${r.show.city}</div>
+    <div class="r-venue">${r.show.venue}</div>
+    <div class="r-seat">${r.win?r.tier+"席":"今回はご用意できませんでした"}</div>
+   </div>
+   <div class="r-stamp">${r.win?"当選":"落選"}</div>
+  </article>`).join("") + `<p class="result-note">全${results.length}公演のシミュレーション結果です。実際のチケット当落とは関係ありません。</p>`;
+ showPage(3);
+}
+function money(n){return "¥"+Math.round(n).toLocaleString("ja-JP");}
+function renderStack(id,count,red){const el=$(id);el.innerHTML="";for(let i=0;i<Math.min(count,5);i++){const d=document.createElement("div");d.className="mini-ticket"+(red?" red":"");d.style.transform=`translate(${(i-(Math.min(count,5)-1)/2)*12}px,${(Math.min(count,5)-1-i)*-3}px) rotate(${(i-(Math.min(count,5)-1)/2)*5}deg)`;el.appendChild(d);}const num=document.createElement("b");num.className="stacknum";num.textContent=count+"枚";el.appendChild(num);}
+function summary(){const wins=results.filter(r=>r.win),loss=results.length-wins.length,tt=wins.reduce((a,r)=>a+r.price,0);$("ticketTotal").textContent=money(tt);$("winCountText").textContent=`${wins.length}公演当選 ／ ${loss}公演落選`;renderStack("winStack",wins.length,false);renderStack("loseStack",loss,true);$("winStackLabel").textContent=wins.length+"枚";$("loseStackLabel").textContent=loss+"枚";$("winnerList").innerHTML=wins.length?wins.map(r=>`<div class="winner"><div><strong>${r.show.date.slice(5).replace(".","/")}（${r.show.day}） · ${r.show.city}</strong><small>${r.show.venue}</small></div><b>${r.tier}席 · ${money(r.price)}</b></div>`).join(""):'<div class="empty">当選した公演はありませんでした。</div>';["transport","hotel","food","other"].forEach(k=>$(k).value=lastExtras[k]||0);$("extrasArea").classList.add("hidden");$("toggleExtras").textContent="＋ その他の費用を追加する";updateGrand();showPage(4);}
+function updateGrand(){const ticket=results.filter(r=>r.win).reduce((a,r)=>a+r.price,0);let extra=0;["transport","hotel","food","other"].forEach(k=>{lastExtras[k]=Math.max(0,Number($(k).value)||0);extra+=lastExtras[k];});$("grandTotal").textContent=money(ticket+extra);}
+function restart(keep){const oldSel=[...selected],oldPrefs=JSON.parse(JSON.stringify(prefs)),oldTemplate=JSON.parse(JSON.stringify(template));selected=[];prefs={};template={upper:[],lower:[]};applyMode="";results=[];hasDrawn=false;revealIndex=0;if(keep){selected=oldSel;prefs=oldPrefs;template=oldTemplate;renderPrefs();}renderDates();showPage(1);}
+async function share(){const wins=results.filter(r=>r.win),loss=results.length-wins.length,total=wins.reduce((a,r)=>a+r.price,0);const txt=`BTS ARIRANG 当落シミュレーション結果\n当選：${wins.length}公演／落選：${loss}公演\n当選チケット合計：${money(total)}\n${wins.map(r=>`${r.show.date} ${r.show.day} ${r.tier}席`).join("\n")||"当選なし"}\n※非公式のシミュレーション結果です。実際の当落とは一切関係ありません。`;try{if(navigator.share)await navigator.share({title:"BTS ARIRANG 当落シミュレーション",text:txt});else{await navigator.clipboard.writeText(txt);alert("結果をコピーしました！");}}catch(e){if(e.name!=="AbortError")alert("共有できませんでした。");}}
+$("toPrefs").onclick=()=>{prefs=Object.fromEntries(selected.map(id=>[id,prefs[id]||emptyPref()]));resetMode();renderPrefs();showPage(2);};
+$("individualMode").onclick=()=>setMode("individual");
+$("bulkMode").onclick=()=>setMode("bulk");
+$("backDates").onclick=()=>showPage(1);$("startDraw").onclick=startDraw;$("showSummary").onclick=summary;$("restart").onclick=()=>restart(false);$("sameAgain").onclick=()=>restart(true);$("share").onclick=share;["transport","hotel","food","other"].forEach(k=>$(k).addEventListener("input",updateGrand));
+renderDates();
+</script>
+</body></html>
